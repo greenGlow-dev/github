@@ -1,0 +1,52 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.wrapper {
+    width: 400px;
+    height: 300px;
+    padding: 20px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.inpGroup {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.inpGroup input {
+    padding: 5px 0px;
+}
+
+.inpGroup label {
+    margin-bottom: 5px;
+}
+
+.inpGroup input:focus {
+    outline: none;
+    border: 1.5px solid dodgerblue;
+    box-shadow: rgba(0, 0, 255, 0.2) 0px 7px 29px 0px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: dodgerblue;
+    color: white;
+    border: none;
+}

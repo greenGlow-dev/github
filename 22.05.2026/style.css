@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.padding {
+    display: flex;
+    align-items: center;
+    padding: 100px;
+}
+
+.heading-section {
+    gap: 100px;
+    background-color: coral;
+}
+
+.main-heading {
+    font-size: 60px;
+    font-style: italic;
+    font-weight: bold;
+    color: rgb(45, 41, 41);
+}
+
+h1,
+h6 {
+    border: 2px solid black;
+    padding: 30px;
+    color: white;
+}
+
+.hover-section {
+    gap: 100px;
+    background-color: rgb(191, 80, 255);
+}
+
+.el1 {
+    width: 200px;
+    height: 200px;
+    background-color: aquamarine;
+}
+
+.el2 {
+    width: 300px;
+    height: 300px;
+    background-color: rgb(4, 73, 50);
+}
+
+.el1:hover {
+    background-color: rgb(35, 190, 204);
+    border-radius: 40px;
+}
+
+.el2:hover {
+    background-color: rgb(219, 10, 10);
+    border-radius: 50%;
+}
+
+.son {
+    font-size: 80px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: dodgerblue;
+}
+
+.random-section{
+    gap: 100px;
+    background-color: rgb(255, 212, 39);
+}
+
+.prompt-section{
+    gap: 100px;
+    background-color: rgb(39, 161, 255);
+
+}
+
+     button{
+    padding: 20px 40px;
+    font-size: 25px;
+    background-color: tomato;
+    color: white;
+    transform: ro;
+}
+
+.userText{
+    border: 1px dashed black;
+    padding: 50px;
+}
+
+.aylanish-section{
+    gap: 100px;
+    background-color: burlywood;
+}
+
+.kvadrat{
+    width: 300px;
+    height: 300px;
+    transition: 2s;
+    transform: rotate(0deg);
+    background-color: crimson;
+}
+.aylan{
+    transform: rotate(-360deg);
+}
+
+.rasm-section{
+      gap: 100px;
+    background-color: rgb(135, 210, 222);
+}
+
+.ism-section{
+    gap: 100px;
+    color: white;
+    background-color: darkslategray;
+}
+.ism-section p{
+    color: white;
+}
+.ism{
+    padding: 10px 100px;
+    font-size: 20px;
+    border: 2px solid red;
+}
+
+.time-section{
+    gap: 100px;
+    color: white;
+    background-color: rgb(113, 36, 141);
+}
+
+.time-section .main-heading{
+    color: white;
+}
+
+.time{
+    display: flex;
+    font-size: 80px;
+    font-weight: bold;
+    color: dodgerblue;
+}
+
+.counter-section{
+    gap: 100px;
+    color: white;
+    background-color: rgb(139, 205, 184);
+}
+
+.counter-section button{
+    background-color: dodgerblue;
+    font-size: 30px;
+}
+
+.count{
+    font-size: 50px;
+}
+
+.color-section{
+    gap: 200px;
+    background-color: bisque
+}
+.colors{
+    display: flex;
+    flex-wrap: wrap;
+    width: 400px;
+    /* border: 2px solid black;s */
+}
+.colors div{
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+    border: 1px solid black;
+}
+
+.colors div:hover{
+    border: 2px solid white;
+}
+#red{
+    background-color: red;
+}
+
+#green{
+    background-color: green;
+}
+#blue{
+    background-color: blue;
+}
+
+#pink{
+    background-color: pink;
+}
+#dodgerblue{
+    background-color: dodgerblue;
+}
+
+#coral{
+    background-color: coral;
+}
+
+#cyan{
+    background-color: cyan;
+}
+
+#yellow{background-color: yellow;}
+.square{
+    width: 400px;
+    height: 400px;
+    border: 2px dotted black;
+}

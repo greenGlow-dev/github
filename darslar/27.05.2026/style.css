@@ -1,0 +1,45 @@
+.counter-section {
+    display: flex;
+    gap: 30px;
+}
+
+.counter-section button {
+    padding: 10px 20px;
+}
+
+.color-section {
+    display: flex;
+    align-items: center;
+    /* gap: 100px; */
+    justify-content: space-evenly;
+}
+
+.panel {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 2px 0px;
+    width: 150px;
+    border: 2px solid red;
+}
+
+.panel div {
+
+    width: 30px;
+    height: 30px;
+    border: 2px solid;
+}
+
+.kvadrat{
+    width: 200px;
+    height: 200px;
+    border: 2px dashed black;
+}
+
+#red {
+    background-color: red;
+}
+#green{
+    background-color: green;
+}

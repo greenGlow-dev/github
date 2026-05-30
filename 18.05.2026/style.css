@@ -1,0 +1,108 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+}
+
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    background-color: #F2CEDA;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    height: 80px;
+    justify-content: space-between;
+    padding: 0px 230px;
+}
+
+nav {
+    display: flex;
+    gap: 40px;
+}
+
+nav a {
+    text-decoration: none;
+}
+
+button {
+    padding: 14px 50px;
+    color: white;
+    border-radius: 5px;
+    border: none;
+    font-weight: bold;
+    background-color: #D23166;
+}
+
+main {}
+
+.hero {
+    display: flex;
+    padding: 0px 230px;
+    padding-top: 196px;
+    padding-bottom: 213px;
+
+    /* border: 2px solid red; */
+}
+
+.main-content {
+    width: 665px;
+    /* border: 2px solid red; */
+}
+
+.hero img {
+    width: 500px;
+    /* border: 2px solid red; */
+}
+
+.sweet {
+    font-size: 14px;
+    color: #0F0101;
+    margin-bottom: 6px;
+}
+
+h1 {
+    font-size: 57px;
+    margin-bottom: 35px;
+}
+
+.some {
+    margin-bottom: 50px;
+    font-size: 18px;
+    opacity: 0.6;
+}
+
+span {
+    color: #D23166;
+}
+
+.servis {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    padding: 62px 230px;
+}
+
+.servis .card {
+    width: 250px;
+    height: 200px;
+    text-align: center;
+    padding: 33px 26px;
+    border: 2px solid black;
+}
+
+.servis .card img{
+    margin-bottom: 24px;
+}
+
+.servis .card h2{
+    margin-bottom: 9px;
+}

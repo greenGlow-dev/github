@@ -1,0 +1,47 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container{
+max-width: 1300px;
+margin: 0 auto;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+    padding: 0px 75px;
+    border: 2px solid red;
+}
+
+button{
+    background-color: dodgerblue;
+    padding: 10px 16px;
+    font-weight: bold;
+    color: white;
+}
+
+nav{
+    display: flex;
+    gap:32px;
+}
+
+nav a{
+    color: black;
+    text-decoration: none;
+}
+
+
+.hero{
+    display: flex;
+    justify-content: space-between;
+    gap: 100px;
+    padding-left: 96px;
+    padding-right: 150px;
+    padding-top: 77px;
+    padding-bottom: 83px;
+}

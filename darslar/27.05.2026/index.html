@@ -1,0 +1,264 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Document</title>
+</head>
+<body>
+
+    <section class="counter-section">
+            <button onclick="hisobla(-1)">-</button>
+            <p id="count">0</p>
+            <button onclick="hisobla(1)">+</button>
+    </section>
+  <section class="color-section">
+           <p>Change color</p>
+           <div class="panel" id="colorPanel">
+                <div id="red"></div>
+                <div id="blue"></div>
+                <div id="green"></div>
+                <div id="pink"></div>
+                <div id="coral"></div>
+                <div id="dodgerblue"></div>
+                <div id="greenyellow"></div>
+                <div id="yellow"></div>
+           </div>
+           <div class="kvadrat" id="square">
+
+           </div>
+    </section>
+
+
+
+
+    <script src="./main.js"></script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini ChatGPT</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #343541;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 600px;
+            height: 85vh;
+            background-color: #444654;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background-color: #202123;
+            color: #ececf1;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-bottom: 1px solid #4d4d4f;
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Xabarlar dizayni */
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .user-message {
+            background-color: #10a37f;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .ai-message {
+            background-color: #2e2f3a;
+            color: #ececf1;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            border: 1px solid #4d4d4f;
+        }
+
+        .input-area {
+            padding: 15px;
+            background-color: #202123;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #4d4d4f;
+        }
+
+        input {
+            flex: 1;
+            background-color: #40414f;
+            border: 1px solid #565869;
+            border-radius: 6px;
+            padding: 12px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        input:focus {
+            border-color: #10a37f;
+        }
+
+        button {
+            background-color: #10a37f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #1a7f66;
+        }
+
+        button:disabled {
+            background-color: #565869;
+            cursor: not-allowed;
+        }
+
+        /* Skrolbarni chiroyli qilish */
+        .chat-box::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-box::-webkit-scrollbar-thumb {
+            background-color: #565869;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">🤖 Mini ChatGPT (Gemini API)</div>
+    <div class="chat-box" id="chatBox">
+        <div class="message ai-message">Salom! Men sun'iy intellektman. Sizga qanday yordam bera olaman?</div>
+    </div>
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Xabaringizni yozing..." onkeypress="handleKeyPress(event)">
+        <button id="sendBtn" onclick="sendMessage()">Yuborish</button>
+    </div>
+</div>
+
+<script>
+// DIQQAT: O'zingizning bepul Gemini API kalitingizni pastdagi qo'shtirnoq ichiga yozing!
+const API_KEY = "KOD_SHU_YERGA_YOZILADI"; 
+
+async function sendMessage() {
+    const inputField = document.getElementById('userInput');
+    const sendButton = document.getElementById('sendBtn');
+    const chatBox = document.getElementById('chatBox');
+    const messageText = inputField.value.trim();
+
+    if (!messageText) return; // Bo'sh bo'lsa jo'natmaydi
+
+    // 1. Foydalanuvchi xabarini ekranga chiqarish
+    appendMessage(messageText, 'user-message');
+    inputField.value = ''; // Inputni tozalash
+    
+    // Tugma va inputni vaqtincha bloklash
+    inputField.disabled = true;
+    sendButton.disabled = true;
+
+    // 2. AI "O'ylamoqdaman..." yuklanish xabarini chiqarish
+    const loadingDiv = appendMessage("O'ylamoqdaman...", 'ai-message');
+
+    // 3. API-ga so'rov yuborish
+    const url = `https://googleapis.com{API_KEY}`;
+
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: messageText }] }]
+            })
+        });
+
+        const data = await response.json();
+        
+        // Kelgan javob matnini ajratib olish
+        const aiResponse = data.candidates[0].content.parts[0].text;
+        
+        // "O'ylamoqdaman" matnini haqiqiy javobga almashtirish
+        loadingDiv.innerText = aiResponse;
+
+    } catch (error) {
+        console.error("Xatolik:", error);
+        loadingDiv.innerText = "Xatolik yuz berdi. API kalit to'g'ri kiritilganini va internetni tekshiring.";
+        loadingDiv.style.color = "#ff4a4a";
+    } finally {
+        // Blokdan chiqarish
+        inputField.disabled = false;
+        sendButton.disabled = false;
+        inputField.focus();
+        // Skrolni har doim eng pastga tushirish
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+}
+
+// Xabarlarni chat oynasiga qo'shish funksiyasi
+function appendMessage(text, className) {
+    const chatBox = document.getElementById('chatBox');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${className}`;
+    messageDiv.innerText = text;
+    chatBox.appendChild(messageDiv);
+    chatBox.scrollTop = chatBox.scrollHeight; // Avtomatik pastga tushish
+    return messageDiv;
+}
+
+// Enter bosilganda ham xabar ketishi uchun
+function handleKeyPress(event) {
+    if (event.key === 'Enter') {
+        sendMessage();
+    }
+}
+</script>
+
+</body>
+</html>

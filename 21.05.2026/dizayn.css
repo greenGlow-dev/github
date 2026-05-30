@@ -1,0 +1,81 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* yuqoridagi umumiy kodlar ular doimo eng yuqorida 1-yoziladi */
+
+.wrapper {
+    display: flex;
+    justify-content: space-evenly;
+    /* jusify-content - elementlarni gorizontal joylashuvini belgilaydi  */
+    /* gorizontal va vertikal */
+    /* <-- gorizontal -->  */
+    /* 🚀vertikal🚀 */
+    /* display:flex -- ota elementga beriladi , ichki elementlarni moslashuvchan qiladi  */
+    border: 2px solid red;
+}
+
+.card {
+    width: 400px;
+    border: 1px solid green;
+}
+
+.card h2 {
+    color: coral;
+    margin-bottom: 20px;
+    /* margin -tashqi tomon bo'shlig'i */
+}
+
+.card p {
+    color: green;
+    margin-bottom: 20px;
+}
+
+.card button {
+    background-color: dodgerblue;
+}
+
+.box1 {
+    width: 300px;
+    /* height: 300px; */
+    background-color: rgb(122, 95, 76);
+    text-align: center;
+    border-radius: 20px;
+    border: 2px solid black;
+}
+
+
+.box2 {
+    width: 500px;
+    /* height: 400px; */
+    background-color: rgb(175, 167, 95);
+    text-align: center;
+    border-radius: 20px;
+    border: 2px solid black;
+}
+
+h2,p{
+    margin-bottom: 20px;
+}
+
+.box-wrapper{
+    display: flex;
+    justify-content: space-between;
+}
+
+.box{
+    width: 400px;
+    height: 400px;
+    margin-top: 100px;
+    background-color: darkcyan;
+    border-radius: 50%;
+}
+
+.red{
+    background-color: red;
+}
+.green{
+    background-color: green;
+}
